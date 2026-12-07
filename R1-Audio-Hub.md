@@ -7,12 +7,43 @@ The robot speaker's audio library: upload, list, play, rename and delete audio f
 | Service | `audiohub` (`rt/api/audiohub/request`) |
 | Client | `unitree_webrtc_sdk.r1.audiohub.audiohub_client.AudioHubClient` |
 | Async twin | `AsyncAudioHubClient` |
-| Constants | `unitree_webrtc_sdk.r1.audiohub.audiohub_api` (`AUDIOHUB_API_ID_*`, `AUDIOHUB_MAX_FILE_SIZE`, `AUDIOHUB_SAMPLE_RATE`, `AUDIOHUB_ERR_*`) |
+| Player | `unitree_webrtc_sdk.r1.audiohub.audio_player.AudioPlayer` (upload + play in one call) |
+| Constants | `unitree_webrtc_sdk.r1.audiohub.audiohub_api` (`AUDIOHUB_API_ID_*`, `AUDIOHUB_MAX_FILE_SIZE`, `AUDIOHUB_MAX_DURATION`, `AUDIOHUB_SAMPLE_RATE`, `AUDIOHUB_ERR_*`) |
 | State topic | `rt/audio_msg/filter` (see [Audio](R1-Audio#playback-state-topic)) |
 
 The service does not answer api_id 1 or unknown api_ids. Library files are played through the [Audio](R1-Audio) (`voice`) service.
 
-R1's audio hub is smaller than Go2's: there are no play modes, no pause / resume, no megaphone and no built-in clips. R1 has no WebRTC audio track, so uploading a file here is the way to play your own audio ([Media](R1-Media)).
+R1's audio hub is smaller than Go2's: there are no play modes, no pause / resume, no megaphone and no built-in clips.
+
+**To play a local file, use [`AudioPlayer`](#audioplayer)**: it converts, uploads, plays and removes the file in one call.
+
+## AudioPlayer
+
+```python
+from unitree_webrtc_sdk.r1.audiohub.audio_player import AudioPlayer
+
+player = AudioPlayer()              # AudioPlayer(connection=None, keep=False)
+player.Play("greeting.mp3")         # returns 0 when the robot has finished playing
+```
+
+| Member | Description |
+|---|---|
+| `Play(path, name=None)` | Convert `path` (a path or `bytes`, any format `pydub` reads) to 16 kHz mono WAV, upload it, play it and block until playback ends. Returns 0 or an [error code](#error-codes). Raises `ValueError` for audio longer than 3 minutes or larger than 10 MB as WAV. |
+| `await play_async(path, name=None)` | Same, as a coroutine. |
+| `Stop()` / `await stop_async()` | Stop the current playback. |
+| `Close()` | Stop listening for the playback state. |
+
+Files play one after another; a second `Play` waits for the first. By default each file is removed from the library after it has played. With `keep=True` it stays (named `sdk_<hash>` unless `name` is given), shows up in the app's player list, and the next `Play` of the same audio skips the upload.
+
+### Audio format
+
+| | |
+|---|---|
+| Format | WAV, 16 kHz, mono, 16-bit (`AUDIOHUB_SAMPLE_RATE`) |
+| Size | at most 10 MB (`AUDIOHUB_MAX_FILE_SIZE`) |
+| Length | at most 3 minutes (`AUDIOHUB_MAX_DURATION`) |
+
+Other formats and rates are converted with `pydub` (the `[audio]` extra, plus `ffmpeg` for mp3 / ogg / ...). For speech, render it at full volume; for live text use [`AudioClient.TtsMaker`](R1-Audio) instead.
 
 ## API overview
 
@@ -58,12 +89,12 @@ Adds a file to the library and returns `(code, unique_id)`.
 | `name` | Library name. It must be unique. Default: the file name without extension, or `audio_<timestamp>` for bytes. |
 | `progress` | `progress(sent_chunks, total_chunks)` after each chunk. |
 
-**The robot stores and plays mono WAV.** The client prepares the data with `load_mono_wav(audio)` (in `audiohub_client`):
+**The robot plays 16 kHz mono 16-bit WAV** (stereo files do not play correctly). The client prepares the data with `load_mono_wav(audio)` (in `audiohub_client`):
 
-- a mono WAV is sent unchanged (16 kHz recommended);
-- anything else (stereo WAV, mp3, ogg, ...) is converted to mono 16-bit WAV at 16 kHz (`AUDIOHUB_SAMPLE_RATE`) with `pydub`, which needs the `[audio]` extra and `ffmpeg`.
+- a WAV already in that format is sent unchanged;
+- anything else (other rates, stereo, mp3, ogg, ...) is converted with `pydub`, which needs the `[audio]` extra and `ffmpeg`.
 
-The WAV can be at most **14 MiB** (`AUDIOHUB_MAX_FILE_SIZE`); the client checks the size first and returns `(-1, None)` for larger files.
+The WAV can be at most **10 MB** (`AUDIOHUB_MAX_FILE_SIZE`); the client checks the size first and returns `(-1, None)` for larger files. Keep clips under 3 minutes.
 
 The WAV is base64-encoded and sent in chunks of 16384 characters (api_id 2001). Each chunk:
 
@@ -74,12 +105,14 @@ The WAV is base64-encoded and sent in chunks of 16384 characters (api_id 2001). 
 
 `current_block_index` starts at 1. The last chunk is answered with code 0, or with:
 
-- **`-1`**: the file is larger than 14 MiB, or
+- **`-1`**: the file is too large, or
 - **`-2`**: a file with this name already exists.
 
 After the upload, the client looks the new file up by name and returns its `UNIQUE_ID`. Uploads take a while; raise the timeout with `hub.SetTimeout(10.0)`.
 
-## Example
+## Example (step by step)
+
+What `AudioPlayer.Play` does, with the client methods:
 
 ```python
 import json, threading
@@ -110,6 +143,6 @@ conn.close()
 | Code | Constant | Meaning |
 |---|---|---|
 | 1 | `AUDIOHUB_ERR_REJECTED` | Request rejected (unknown unique_id, rename failed) |
-| -1 | `AUDIOHUB_ERR_FILE_TOO_BIG` | Upload larger than 14 MiB |
+| -1 | `AUDIOHUB_ERR_FILE_TOO_BIG` | Upload larger than 10 MB |
 | -2 | `AUDIOHUB_ERR_NAME_NOT_UNIQUE` | Upload name already exists |
 | 100 | | From `PlayByUUID`: the `voice` service could not play the file |

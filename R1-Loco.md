@@ -125,7 +125,7 @@ Switches to the FSM state `fsm_id` (`R1_FSM_*`). The reply comes at once; the tr
 
 ### GetFsmId()
 
-Returns `(0, fsm_id)`. States that do not report their id (Keep 5, MoveTo 6, SitDown 7, and while the controller boots) answer **`7304`**. `rt/sportmodestate` always carries `fsm_id`, so prefer [LocoStateMonitor](#locostatemonitor).
+Returns `(0, fsm_id)`. States that do not report their id (Keep 5, MoveTo 6, SitDown 7, and while the controller boots) answer **`7304`**. `rt/sportmodestate` carries `fsm_id` in the other states, so prefer [LocoStateMonitor](#locostatemonitor).
 
 ### SetVelocity(vx, vy, omega, duration=1.0)
 
@@ -135,7 +135,7 @@ Velocity command held for `duration` seconds; then the robot stands. A new comma
 |---|---|---|
 | `vx` | m/s | Forward |
 | `vy` | m/s | Lateral, positive = left |
-| `omega` | rad/s | Yaw rate |
+| `omega` | rad/s | Yaw rate, positive = turn left (counter-clockwise) |
 | `duration` | s | How long the command is held |
 
 - The robot answers **`127`** when it accepts a command; the client returns **0** for that.
@@ -186,7 +186,9 @@ Starts a dance from Stance: 602 Dance1, 603 Dance2 (Pro / EDU), 604 Dance3, 607 
 
 ### SitDown()
 
-Sits down. Accepted only in Stance; from walking it returns `1001`.
+Sits the robot down, from Stance; from walking it returns `1001`. `Stance()` stands it up again.
+
+While the robot sits, `rt/sportmodestate` sends no frames (the last one still shows Stance, 4) and `GetFsmId` answers `7304`. Use `LocoStateMonitor.age` to see the pause.
 
 ### StandUp2Lie() / Lie2StandUp()
 
@@ -194,7 +196,7 @@ Sits down. Accepted only in Stance; from walking it returns `1001`.
 
 ## LocoStateMonitor
 
-Tracks the current FSM state from `rt/sportmodestate`, which reports every state, including the transitional ones.
+Tracks the current FSM state from `rt/sportmodestate`, which also reports the states `GetFsmId` hides. While the robot sits (SitDown) the topic sends no frames.
 
 ```python
 LocoStateMonitor(connection=None)
@@ -208,6 +210,7 @@ LocoStateMonitor(connection=None)
 | `fsm_id` | Last reported id, or `None` before the first message. |
 | `name` | Name of `fsm_id` (`R1_FSM_NAMES`). |
 | `state` | Last full message (`fsm_id`, `fsm_mode`, `task_id`, `task_time`). |
+| `age` | Seconds since the last message, or `None` before the first. Grows while the robot sits. |
 | `with LocoStateMonitor() as mon:` | `Start()` on enter, `Stop()` on exit. |
 
 `fsm_name(fsm_id)` in the same module returns the name of any id (`"FSM<id>"` when unknown).

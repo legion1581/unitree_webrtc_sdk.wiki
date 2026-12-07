@@ -37,7 +37,7 @@ Topics that clients publish:
 
 ## rt/sportmodestate
 
-Subscribe as `rt/sportmodestate`; the bridge forwards `rt/lf/sportmodestate`. It carries the current FSM state in every state, including the transitional ones that `GetFsmId` does not report.
+Subscribe as `rt/sportmodestate`; the bridge forwards `rt/lf/sportmodestate`. It carries the current FSM state, including transitional ones that `GetFsmId` does not report. While the robot sits (SitDown, 7) no frames are sent.
 
 | Field | Type | Description |
 |---|---|---|

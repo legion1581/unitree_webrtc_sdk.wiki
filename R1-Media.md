@@ -5,14 +5,16 @@ Live camera video over the WebRTC video track.
 | Class | Module | Direction | On R1 |
 |---|---|---|---|
 | `VideoStream` | `unitree_webrtc_sdk.media` | robot → you | Head camera, H.264 1280×720, decoded to `av.VideoFrame` |
-| `AudioReceiver` | `unitree_webrtc_sdk.media` | robot → you | **Not available**: no microphone frames arrive |
-| `AudioPlayer` | `unitree_webrtc_sdk.media` | you → robot | **Not available**: the audio is not played |
+| `AudioReceiver` | `unitree_webrtc_sdk.media` | robot → you | not available on R1 |
+| `AudioPlayer` | `unitree_webrtc_sdk.media` | you → robot | not available on R1; use the R1 `AudioPlayer` below |
 
-R1 does not run the service that carries the WebRTC audio tracks, so `AudioReceiver.Start()` and `AudioPlayer.Play()` succeed but nothing is received or played. To play sound on R1, use:
+R1 has no WebRTC audio tracks: `media.AudioReceiver` receives no frames and audio sent with `media.AudioPlayer` is not played. Sound on R1 goes through its own services, at better quality than a live stream:
 
-- [`AudioClient.TtsMaker`](R1-Audio) for speech,
-- [`AudioHubClient.UploadAudioFile`](R1-Audio-Hub) and `PlayByUUID` for your own audio files,
-- [`AudioClient.PlayWavFile`](R1-Audio) for WAV files already on the robot.
+| To play | Use |
+|---|---|
+| A local file (wav, mp3, ...) | [`r1.audiohub.audio_player.AudioPlayer`](R1-Audio-Hub#audioplayer): `AudioPlayer().Play("file.mp3")` |
+| Text | [`AudioClient.TtsMaker`](R1-Audio) |
+| A WAV already on the robot | [`AudioClient.PlayWavFile`](R1-Audio) |
 
 ## VideoStream
 

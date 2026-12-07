@@ -34,7 +34,7 @@ The service does not answer api_id 1 (`GetServerApiVersion` times out) or unknow
 
 *Extension* = extra robot function.
 
-Not available: PlayStream (1003) needs a binary payload that the WebRTC bridge does not forward, and ASR (1002) is not served. To play a file, upload it to the [Audio Hub](R1-Audio-Hub) or use `PlayWavFile`. R1 has no WebRTC audio track ([Media](R1-Media)).
+Not available: PlayStream (1003) needs a binary payload that the WebRTC bridge does not forward, and ASR (1002) is not served. To play a local file, use [`AudioPlayer`](R1-Audio-Hub#audioplayer) (audio hub upload + play); `PlayWavFile` plays a WAV that is already on the robot.
 
 ## Methods
 
