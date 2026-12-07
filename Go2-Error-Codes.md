@@ -1,4 +1,4 @@
-# Error Codes · Go2 1.1.15
+# Error Codes · Go2
 
 Every request method returns a status code (`0` = success), and getters return `(code, value)`. `rpc_error_description(code)` returns the text for every code below once the service module has been imported.
 
@@ -37,7 +37,7 @@ Same values as `unitree_sdk2py.rpc.internal` (constants in `unitree_webrtc_sdk.r
 | 3206 | `RPC_ERR_SERVER_LEASE_NOT_EXIST` | server | Lease does not exist |
 | 3207 | `RPC_ERR_SERVER_LEASE_EXIST` | server | Lease already exists |
 
-On Go2 1.1.15, `3203` from `sport` usually means a gated trick on a Go2 Air or with a payload configured ([Sport: trick gating](Go2-1.1.15-Sport#trick-gating)), or an api_id that `mcf` does not have.
+`3203` from `sport` usually means a gated trick on a Go2 Air or with a payload configured ([Sport: trick gating](Go2-Sport#trick-gating)), or an api_id that `mcf` does not have.
 
 ## When a request gets no reply
 
@@ -52,7 +52,7 @@ These cases end in `3104` after the client timeout (default 5 s):
 | `bashrunner` | Script names that are not in the whitelist |
 | `assistant_recorder`, `programming_actuator`, `fourg_agent` | Unknown api_ids; `fourg_agent` 1002 when the setting cannot be read |
 | `rm_con` | `enable_status` other than 1 or 2, or invalid JSON |
-| `gas_sensor` | Everything (no service answers it on 1.1.15) |
+| `gas_sensor` | Everything (no service answers it) |
 
 Commands that need longer than the timeout (gestures, dances, uploads, scripts) are not errors. The sport client raises its timeout for gestures automatically; for the others, call `SetTimeout`.
 
@@ -78,7 +78,7 @@ Commands that need longer than the timeout (gestures, dances, uploads, scripts) 
 | 7001 | `MOTION_SWITCHER_ERR_NAME_EMPTY` | Mode name empty / request parameter error |
 | 7002 | `MOTION_SWITCHER_ERR_BUSY` | Switcher busy (a few seconds after a switch); retry |
 | 7003 | `MOTION_SWITCHER_ERR_EVENT` | Event error |
-| 7004 | `MOTION_SWITCHER_ERR_NAME_INVALID` | Mode name or alias not available (for example `"normal"` on 1.1.15) |
+| 7004 | `MOTION_SWITCHER_ERR_NAME_INVALID` | Mode name or alias not available (for example `"normal"`) |
 | 7005 | | Internal command execution error |
 | 7006 | `MOTION_SWITCHER_ERR_CHECK` | Check command failed |
 | 7007 | `MOTION_SWITCHER_ERR_SELECT` | Select command failed |

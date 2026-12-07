@@ -1,6 +1,6 @@
 # Getting Started
 
-This page covers how to open a connection to a robot and make your first calls. For the API of a given robot, see its firmware pages, for example [Go2 firmware 1.1.15](Go2-1.1.15).
+This page covers how to open a connection to a robot and make your first calls. For the API of a given robot, see its pages, for example [Go2](Go2).
 
 - [Connection methods](#connection-methods)
 - [RobotConnection](#robotconnection)
@@ -19,8 +19,8 @@ The robot accepts **one WebRTC peer at a time**. Close the Unitree app (or any o
 
 | Method | When to use | Required arguments |
 |---|---|---|
-| `LocalAP` | Your computer is on the robot's own Wi-Fi hotspot. The robot is at `192.168.12.1`. | `aes_key` (Go2 >= 1.1.15) |
-| `LocalSTA` (default) | Robot and computer are on the same LAN. | `ip`, or `serial_number` for multicast discovery; `aes_key` (Go2 >= 1.1.15) |
+| `LocalAP` | Your computer is on the robot's own Wi-Fi hotspot. The robot is at `192.168.12.1`. | `aes_key` |
+| `LocalSTA` (default) | Robot and computer are on the same LAN. | `ip`, or `serial_number` for multicast discovery; `aes_key` |
 | `Remote` | The robot is on another network. Traffic is relayed through Unitree's cloud (TURN). | `serial_number`, `username`, `password` (your Unitree account); optional `region` |
 
 ```python
@@ -103,7 +103,7 @@ conn = RobotConnection.from_env(request_timeout=10.0).connect()
 
 ## The AES key
 
-Starting with **Go2 firmware 1.1.15** (and G1 1.5.1, and every R1), the local WebRTC handshake is encrypted with a **per-robot AES-128 key**. Pass it as `aes_key`: 16 bytes written as 32 hex characters. The key is needed for `LocalAP` and `LocalSTA`. `Remote` connections do not use it. Older firmware uses a fixed key that the transport handles on its own, so `aes_key` is ignored there.
+On Go2, G1 and R1 the local WebRTC handshake is encrypted with a **per-robot AES-128 key**. Pass it as `aes_key`: 16 bytes written as 32 hex characters. The key is needed for `LocalAP` and `LocalSTA`. `Remote` connections do not use it. Older firmware uses a fixed key that the transport handles on its own, so `aes_key` is ignored there.
 
 The key belongs to the robot and does not change when the robot is paired again. Unitree's cloud stores it for the account the robot is bound to. The transport package includes a command that reads it with your Unitree account:
 
@@ -212,7 +212,7 @@ conn.connect()
 print(conn.active_errors)    # [[timestamp, source, code], ...]
 ```
 
-`ev["type"]` is `"errors"` (the full list, sent after connect), `"add_error"` or `"rm_error"`. Each error is `[timestamp, source, code]`. `on_error` returns a function that unregisters the callback. Source and code meanings are on the firmware's Error Codes page, for example [Go2 1.1.15 Error Codes](Go2-1.1.15-Error-Codes#robot-fault-reports).
+`ev["type"]` is `"errors"` (the full list, sent after connect), `"add_error"` or `"rm_error"`. Each error is `[timestamp, source, code]`. `on_error` returns a function that unregisters the callback. Source and code meanings are on each robot's Error Codes page, for example [Go2 Error Codes](Go2-Error-Codes#robot-fault-reports).
 
 ## Logging
 
@@ -234,7 +234,7 @@ At `DEBUG`, every RPC timeout and send failure is logged with its service name a
 
 | Exception | Meaning |
 |---|---|
-| `AesKeyRequiredError` | The firmware needs `aes_key` and none was given. |
+| `AesKeyRequiredError` | The robot needs `aes_key` and none was given. |
 | `AesKeyRejectedError` | The key does not belong to this robot. |
 | `RobotBusyError` | Another WebRTC client (usually the Unitree app) is connected. |
 | `LocalSignalingPortError` | The robot's signaling ports (9991 / 8081) are not reachable at that IP. |
@@ -246,6 +246,6 @@ Calls on a closed connection do not raise. Request methods return `3102` (send e
 
 ## Next steps
 
-- [Go2 firmware 1.1.15](Go2-1.1.15): services and topics on that firmware.
+- [Go2](Go2): Go2 services and topics.
 - [Porting from unitree_sdk2py](Porting-from-unitree_sdk2py): if you have DDS code already.
 - The `examples/` folder of the repository: one script per service.

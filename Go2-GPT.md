@@ -1,10 +1,10 @@
-# GPT · Go2 1.1.15
+# GPT · Go2
 
 The cloud voice assistant: send a question as text, receive the streamed answer and the spoken reply. Available on Go2 Pro and EDU bound to a Unitree account, with an Internet connection.
 
 | | |
 |---|---|
-| Service | `gpt` (chat_go 1.9.2.3, `rt/api/gpt/request`) |
+| Service | `gpt` (`rt/api/gpt/request`) |
 | Client | `unitree_webrtc_sdk.go2.gpt.gpt_client.GptClient` |
 | Async twin | `AsyncGptClient` |
 | Answer topic | `rt/gptflowfeedback` (`GPT_FEEDBACK_TOPIC`) |

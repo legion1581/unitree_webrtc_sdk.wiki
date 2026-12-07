@@ -1,10 +1,10 @@
-# Obstacles Avoid · Go2 1.1.15
+# Obstacles Avoid · Go2
 
 Lidar-based obstacle avoidance, and driving the robot through the avoidance planner.
 
 | | |
 |---|---|
-| Service | `obstacles_avoid` (obstacles_avoid 1.1.0.5, `rt/api/obstacles_avoid/request`) |
+| Service | `obstacles_avoid` (`rt/api/obstacles_avoid/request`) |
 | Client | `unitree_webrtc_sdk.go2.obstacles_avoid.obstacles_avoid_client.ObstaclesAvoidClient` |
 | Async twin | `AsyncObstaclesAvoidClient` (the `Move*` methods are plain methods in both) |
 | Constants | `unitree_webrtc_sdk.go2.obstacles_avoid.obstacles_avoid_api` |
@@ -80,5 +80,5 @@ conn.close()
 
 ## Related
 
-- `SportClient.FreeAvoid(True)` and `SportClient.SwitchAvoidMode()` control avoidance inside the AI walking modes ([Sport](Go2-1.1.15-Sport#ai-modes)).
-- Selecting the motion mode `mcf` starts this service ([Motion Switcher](Go2-1.1.15-Motion-Switcher)).
+- `SportClient.FreeAvoid(True)` and `SportClient.SwitchAvoidMode()` control avoidance inside the AI walking modes ([Sport](Go2-Sport#ai-modes)).
+- Selecting the motion mode `mcf` starts this service ([Motion Switcher](Go2-Motion-Switcher)).

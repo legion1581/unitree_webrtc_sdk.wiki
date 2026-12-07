@@ -1,10 +1,10 @@
-# Pet · Go2 1.1.15
+# Pet · Go2
 
 The AI pet / role-play assistant: a cloud character that talks through the robot. Needs a Unitree account with cloud balance and an Internet connection.
 
 | | |
 |---|---|
-| Service | `pet` (pet_go 1.0.0.76, `rt/api/pet/request`) |
+| Service | `pet` (`rt/api/pet/request`) |
 | Client | `unitree_webrtc_sdk.go2.pet.pet_client.PetClient` |
 | Async twin | `AsyncPetClient` |
 | Feedback topic | `rt/pet/flowfeedback` (`PET_FEEDBACK_TOPIC`) |
@@ -61,7 +61,7 @@ Adds, deletes or modifies a user-defined role. `data` holds `uid`, `name`, `life
 
 ## rt/pet/flowfeedback
 
-Same JSON-string format as [`rt/gptflowfeedback`](Go2-1.1.15-GPT#rtgptflowfeedback): `{"state", "error_desc", "data", "dtype", "id"}`.
+Same JSON-string format as [`rt/gptflowfeedback`](Go2-GPT#rtgptflowfeedback): `{"state", "error_desc", "data", "dtype", "id"}`.
 
 ## Example
 

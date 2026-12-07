@@ -89,7 +89,7 @@ Clients that are not in the official Python SDK live next to these under `unitre
 | `rt/utlidar/switch`, `rt/uwbstate`, `rt/servicestate`, ... | Same name, if the bridge forwards it |
 | `rt/lowcmd` | Not available |
 
-Only topics the robot's bridge forwards are reachable. The full list for a firmware is on its Topics page, for example [Go2 1.1.15 Topics](Go2-1.1.15-Topics).
+Only topics the robot's bridge forwards are reachable. The full list for a robot is on its Topics page, for example [Go2 Topics](Go2-Topics).
 
 ## Behaviour differences
 
@@ -109,18 +109,18 @@ Only topics the robot's bridge forwards are reachable. The full list for a firmw
 
 - **Low-level control.** `rt/lowcmd` is not forwarded, so `LowCmd_` motor control cannot be done over WebRTC. Use DDS on the robot's Ethernet for that.
 - **Full-rate state.** `rt/lowstate` and `rt/sportmodestate` arrive only as their low-rate `lf` copies.
-- **Services outside the bridge's list.** The bridge forwards a fixed set of RPC services. Others, for example `slam_operate`, cannot be reached. The firmware overview page lists the reachable services, for example [Go2 1.1.15](Go2-1.1.15#services).
-- **Raw point clouds.** `rt/utlidar/cloud` and similar DDS topics are not forwarded. The lidar is available as the compressed voxel map (see [Go2 1.1.15 Lidar](Go2-1.1.15-Lidar)).
+- **Services outside the bridge's list.** The bridge forwards a fixed set of RPC services. Others, for example `slam_operate`, cannot be reached. The robot overview page lists the reachable services, for example [Go2](Go2#services).
+- **Raw point clouds.** `rt/utlidar/cloud` and similar DDS topics are not forwarded. The lidar is available as the compressed voxel map (see [Go2 Lidar](Go2-Lidar)).
 - **Leases.** `WaitLeaseApplied` and lease ids are not used.
 
-## Firmware differences you will meet when porting
+## Go2 sport differences you will meet when porting
 
-These are firmware facts, not WebRTC limits, but they affect old Go2 sport code:
+These are robot facts, not WebRTC limits, but they affect old Go2 sport code:
 
-- On Go2 firmware 1.1.15 the only motion mode is `mcf`. `MotionSwitcherClient().SelectMode("normal")` returns `7004`.
-- The legacy `SwitchGait`, `BodyHeight`, `FootRaiseHeight`, `TrajectoryFollow` and `GetState` calls do not exist or do nothing on `mcf`. Read state from `rt/sportmodestate` instead. See [Go2 1.1.15 Sport](Go2-1.1.15-Sport).
+- The only Go2 motion mode is `mcf`. `MotionSwitcherClient().SelectMode("normal")` returns `7004`.
+- The `SwitchGait`, `BodyHeight`, `FootRaiseHeight`, `TrajectoryFollow` and `GetState` calls do not exist or do nothing on `mcf`. Read state from `rt/sportmodestate` instead. See [Go2 Sport](Go2-Sport).
 - Flips and AI modes use the `20xx` api_ids on `mcf` (for example `BackFlip` is 2043).
 
 ## Extensions
 
-Methods that `unitree_sdk2py` does not have are marked *extension* on the firmware pages, for example `SportClient.RageMode`, `VuiClient.SetLed` and `MotionSwitcherClient.SetDefaultMode`. Every client also has `CallApi(apiId, parameter)` for raw api_ids.
+Methods that `unitree_sdk2py` does not have are marked *extension* on the robot pages, for example `SportClient.RageMode`, `VuiClient.SetLed` and `MotionSwitcherClient.SetDefaultMode`. Every client also has `CallApi(apiId, parameter)` for raw api_ids.

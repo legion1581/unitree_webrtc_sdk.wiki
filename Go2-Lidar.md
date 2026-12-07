@@ -1,4 +1,4 @@
-# Lidar · Go2 1.1.15
+# Lidar · Go2
 
 The L1 lidar over WebRTC: the compressed 3-D voxel map around the robot, the lidar odometry pose, the lidar status, and the lidar on/off switch.
 

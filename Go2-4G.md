@@ -1,10 +1,10 @@
-# 4G · Go2 1.1.15
+# 4G · Go2
 
 Switches the 4G modem connection on or off (robots with the 4G module).
 
 | | |
 |---|---|
-| Service | `fourg_agent` (net_switcher 1.0.2.1, `rt/api/fourg_agent/request`) |
+| Service | `fourg_agent` (`rt/api/fourg_agent/request`) |
 | Client | `unitree_webrtc_sdk.go2.fourg.fourg_client.FourGClient` |
 | Async twin | `AsyncFourGClient` |
 | Constants | `FOURG_SERVICE_NAME`, `FOURG_API_ID_*` in `fourg_client` |

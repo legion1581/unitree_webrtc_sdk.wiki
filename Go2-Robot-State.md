@@ -1,10 +1,10 @@
-# Robot State · Go2 1.1.15
+# Robot State · Go2
 
 Service supervisor: list the robot's services, start and stop them, and get periodic status reports.
 
 | | |
 |---|---|
-| Service | `robot_state` (robot_state 1.2.3.5, `rt/api/robot_state/request`) |
+| Service | `robot_state` (`rt/api/robot_state/request`) |
 | Client | `unitree_webrtc_sdk.go2.robot_state.robot_state_client.RobotStateClient` |
 | Async twin | `AsyncRobotStateClient` |
 | Constants | `unitree_webrtc_sdk.go2.robot_state.robot_state_api` |
@@ -44,13 +44,13 @@ The robot replies `{"name": str, "status": int}`. The client maps it to one code
 | 5 | `5202` (service is protected) |
 | anything else | `5201` (switch failed) |
 
-Protected services on 1.1.15: `master_service`, `4gcm`, `webrtc_bridge`, `webrtc_signal_server`, `basic_service`, `iox-roudi`, `network_manager`, `robot_state`.
+Protected services: `master_service`, `4gcm`, `webrtc_bridge`, `webrtc_signal_server`, `basic_service`, `iox-roudi`, `network_manager`, `robot_state`.
 
 Common service names, as used by `ServiceSwitch`:
 
 | Name | Description |
 |---|---|
-| `mcf` | Main motion control (firmware >= 1.1.6) |
+| `mcf` | Main motion control |
 | `basic_service` | Low-level service |
 | `chat_go` | Voice assistant (GPT) |
 | `net_switcher` | Network switch |
@@ -78,11 +78,11 @@ rsc.SetReportFreq(1, 5)          # one report per second for 5 s
 
 ## Other api_ids
 
-Reachable with `rsc.CallApi(...)`. They are not functional on Go2 1.1.15:
+Reachable with `rsc.CallApi(...)`. They are not functional:
 
-| api_id | Name | Parameter | Behaviour on 1.1.15 |
+| api_id | Name | Parameter | Behaviour |
 |---|---|---|---|
-| 1004 | LowPowerSwitch | `{"switch": 0 \| 1}` | Times out after about 10 s; the low-power scripts are not present on this firmware |
+| 1004 | LowPowerSwitch | `{"switch": 0 \| 1}` | Times out after about 10 s; the low-power scripts are not present on the robot |
 | 1005 | LowPowerStatus | – | Same |
 
 ## Example
@@ -109,4 +109,4 @@ conn.close()
 | 5201 | `ROBOT_STATE_ERR_SERVICE_SWITCH` | Service switch failed |
 | 5202 | `ROBOT_STATE_ERR_SERVICE_PROTECTED` | Service is protected and cannot be switched |
 
-The [Config](Go2-1.1.15-Config) service is served by the same program.
+The [Config](Go2-Config) service is served by the same program.

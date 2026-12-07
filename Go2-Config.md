@@ -1,10 +1,10 @@
-# Config · Go2 1.1.15
+# Config · Go2
 
 The robot's persistent key/value configuration store. Robot services read settings from it, for example the payload description `sport_payload_json` that gates the sport tricks.
 
 | | |
 |---|---|
-| Service | `config` (robot_state 1.2.3.5, `rt/api/config/request`) |
+| Service | `config` (`rt/api/config/request`) |
 | Client | `unitree_webrtc_sdk.go2.config.config_client.ConfigClient` |
 | Async twin | `AsyncConfigClient` |
 | Constants | `unitree_webrtc_sdk.go2.config.config_api` |
@@ -48,7 +48,7 @@ Returns a `ConfigMeta` dataclass. The raw reply is `{"meta": {...}}`.
 
 ### SubscribeChangeStatus(name, callback)
 
-Registers `callback(name, content)` for changes of entry `name`, through the topic `rt/config_change_status`. **On Go2 1.1.15 the bridge does not forward `rt/config_change_status`, so the callback is never called over WebRTC.** Poll `Meta(name).epoch` instead.
+Registers `callback(name, content)` for changes of entry `name`, through the topic `rt/config_change_status`. **the bridge does not forward `rt/config_change_status`, so the callback is never called over WebRTC.** Poll `Meta(name).epoch` instead.
 
 ## Example
 

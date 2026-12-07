@@ -1,20 +1,20 @@
-# Motion Switcher · Go2 1.1.15
+# Motion Switcher · Go2
 
 Selects which locomotion stack runs on the robot, and controls auto-stand at boot.
 
 | | |
 |---|---|
-| Service | `motion_switcher` 1.0.5.3 (`rt/api/motion_switcher/request`) |
+| Service | `motion_switcher` (`rt/api/motion_switcher/request`) |
 | Client | `unitree_webrtc_sdk.comm.motion_switcher.motion_switcher_client.MotionSwitcherClient` |
 | Async twin | `AsyncMotionSwitcherClient` |
 | Constants | `unitree_webrtc_sdk.comm.motion_switcher.motion_switcher_api` |
 | API version | `1.0.0.1` (answers `GetServerApiVersion`) |
 
-## Modes on 1.1.15
+## Modes
 
-Go2 1.1.15 has **one** motion mode: **`mcf`** (name and alias). It is the default mode. Selecting it starts the `mcf`, `obstacles_avoid` and `utrack` services. The `sport` service is served by `mcf`; see [Sport](Go2-1.1.15-Sport).
+Go2 has **one** motion mode: **`mcf`** (name and alias). It is the default mode. Selecting it starts the `mcf`, `obstacles_avoid` and `utrack` services. The `sport` service is served by `mcf`; see [Sport](Go2-Sport).
 
-The legacy names `normal`, `ai` and `advanced` belong to firmware before 1.1.6. They are not available on 1.1.15: `SelectMode("normal")` returns **`7004`**.
+The names `normal`, `ai` and `advanced` are not available: `SelectMode("normal")` returns **`7004`**.
 
 `CheckMode()` also reports the robot **form**: `"0"` is the standard Go2. Form `"1"` is the wheeled Go2-W, whose mode is `wheeled_sport` (alias `ai-w`).
 
@@ -44,7 +44,7 @@ code, mode = ms.CheckMode()      # (0, {"name": "mcf", "form": "0"})
 
 ### SelectMode(nameOrAlias)
 
-Releases the current mode, then starts the requested one. On 1.1.15 the only valid value is `"mcf"`. Selecting the mode that is already active returns 0 and changes nothing.
+Releases the current mode, then starts the requested one. The only valid value is `"mcf"`. Selecting the mode that is already active returns 0 and changes nothing.
 
 For a few seconds after a switch the service answers **`7002`** (busy). Retry after a second:
 
@@ -70,7 +70,7 @@ Stops the active motion mode. The robot then has no locomotion control and canno
 
 ### SetDefaultMode(name) / GetDefaultMode()
 
-The mode started at boot, stored per form. On 1.1.15 only `"mcf"` is valid. An empty name returns `7001`, an unknown name `7004`.
+The mode started at boot, stored per form. Only `"mcf"` is valid. An empty name returns `7001`, an unknown name `7004`.
 
 ## Example
 
@@ -84,7 +84,7 @@ ms.Init()
 
 print(ms.CheckMode())           # (0, {'name': 'mcf', 'form': '0'})
 print(ms.GetSilent())           # (0, False)
-print(ms.SelectMode("normal"))  # (7004, None) on 1.1.15
+print(ms.SelectMode("normal"))  # (7004, None)
 conn.close()
 ```
 

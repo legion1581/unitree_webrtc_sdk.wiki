@@ -1,11 +1,11 @@
-# Sport · Go2 1.1.15
+# Sport · Go2
 
 High-level locomotion: postures, walking, gaits, gestures, flips and AI modes.
 
 | | |
 |---|---|
 | Service | `sport` (`rt/api/sport/request`) |
-| Served by | `mcf` 1.0.0.75, the only motion mode on 1.1.15 (see [Motion Switcher](Go2-1.1.15-Motion-Switcher)) |
+| Served by | `mcf`, the only motion mode (see [Motion Switcher](Go2-Motion-Switcher)) |
 | Client | `unitree_webrtc_sdk.go2.sport.sport_client.SportClient` |
 | Async twin | `AsyncSportClient` (same methods as coroutines; `Move` is a plain method in both) |
 | Constants | `unitree_webrtc_sdk.go2.sport.sport_api` (`SPORT_API_ID_*`, `SPORT_ERR_*`, `SPORT_API_IDS_TRICK_GATED`, `SPORT_API_DURATION`) |
@@ -127,11 +127,11 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 
 Reachable with `sport.CallApi(api_id, parameter)`:
 
-| api_id | Name | Behaviour on 1.1.15 |
+| api_id | Name | Behaviour |
 |---|---|---|
 | 1018 | TrajectoryFollow | Accepted (code 0), does nothing. |
 | 2042 | RightFlip | Gated. Accepted (code 0), does nothing. |
-| 1011, 1012, 1013, 1014, 1021, 1024, 1025, 1033, 1035 | SwitchGait, Trigger, BodyHeight, FootRaiseHeight, Wallow, GetBodyHeight, GetFootRaiseHeight, WiggleHips, legacy EconomicGait | `3203`. These do not exist on mcf. |
+| 1011, 1012, 1013, 1014, 1021, 1024, 1025, 1033, 1035 | SwitchGait, Trigger, BodyHeight, FootRaiseHeight, Wallow, GetBodyHeight, GetFootRaiseHeight, WiggleHips, EconomicGait (old id) | `3203`. These do not exist on mcf. |
 | any other | | `3203` |
 
 ## Details
@@ -289,7 +289,7 @@ FrontFlip 1030, LeftFlip 2041, RightFlip 2042, BackFlip 2043, HandStand 2044, Fr
 The robot registers them only when both conditions hold:
 
 - the robot is **not a Go2 Air**, and
-- the configured payload mass is within (-1, 1] kg, which means no payload is configured. The value is the `mass` field of the config entry `sport_payload_json` (see [Config](Go2-1.1.15-Config)). It is read once when `mcf` starts.
+- the configured payload mass is within (-1, 1] kg, which means no payload is configured. The value is the `mass` field of the config entry `sport_payload_json` (see [Config](Go2-Config)). It is read once when `mcf` starts.
 
 Otherwise each of them answers **`3203`** (API not implemented).
 
@@ -355,7 +355,7 @@ Live current mode of one robot. It subscribes to `rt/sportmodestate` and calls b
 ```python
 from unitree_webrtc_sdk.go2.sport.sport_state import SportModeMonitor
 
-monitor = SportModeMonitor()                       # default connection, motion_mode="mcf"
+monitor = SportModeMonitor()                       # default connection
 monitor.Start(lambda mode: print("now", mode))     # callback runs on the connection's loop thread
 
 sport.FreeBound(True)                              # -> "now FreeBound"
@@ -369,34 +369,15 @@ monitor.Stop()
 
 | Member | Description |
 |---|---|
-| `SportModeMonitor(connection=None, motion_mode="mcf")` | `motion_mode` is the name `MotionSwitcherClient.CheckMode()` reports. |
+| `SportModeMonitor(connection=None)` | Monitor for one robot (default: the `ChannelFactoryInitialize` connection). |
 | `Start(callback=None)` | Subscribe. `callback(mode_name)` is called when the mode changes. Returns the monitor. |
 | `Stop()` | Unsubscribe. |
 | `mode` | Current mode name, or `None` before the first message. |
 | `state` | Last raw `rt/sportmodestate` message (`Msg`). |
 | `seed(mode)` | Record a mode entered by a successful command. Fires the callback if the mode changes. |
-| `motion_mode` | Get or set the decoding scheme. |
 | `with SportModeMonitor() as m:` | `Start()` on enter, `Stop()` on exit. |
 
-For offline decoding there is `SportModeTracker(motion_mode="mcf")`, with `update(state) -> mode`, `seed(mode)` and `current`. `decode_mcf_code(error_code)` decodes one frame without any memory.
-
-### Legacy mode enum (`LEGACY_MODES`)
-
-Firmware before mcf (motion modes `normal`, `advanced`, `ai`, `ai-w`) reported the mode in the `mode` field. `decode_legacy_mode(state)` and `SportModeTracker(motion_mode="normal")` decode that scheme. **It does not apply to Go2 1.1.15**, where `mode` is always 0.
-
-| `mode` | Name | `mode` | Name |
-|---|---|---|---|
-| 0 | Idle | 10 | Sit |
-| 1 | BalanceStand | 15 | FreeBound |
-| 2 | Pose | 16 | FreeJump |
-| 3 | Locomotion | 17 | FreeAvoid |
-| 5 | StandDown | 18 | Stair |
-| 6 | StandUp | 19 | Stand |
-| 7 | Damp | 20 | CrossStep |
-| 8 | RecoveryStand | | |
-| 9 | FreeWalk | | |
-
-`gait_type` (`LEGACY_GAITS`): 0 Idle, 1 Walk, 2 Run, 3 Stair, 4 DownStair, 5 Adjust. `error_code` flag bits: `1<<0` continuous gait, `1<<1` stand-out (hand stand), `1<<4` economic gait, `1<<5` lead-follow.
+For offline decoding there is `SportModeTracker()`, with `update(state) -> mode`, `seed(mode)` and `current`. `decode_mcf_code(error_code)` decodes one frame without any memory.
 
 ## Error codes
 
@@ -412,7 +393,7 @@ Firmware before mcf (motion modes `normal`, `advanced`, `ai`, `ai-w`) reported t
 | 401001 | `SPORT_ERR_MODULE_SWITCH` | Cannot switch between the AI and classic modules now (HandStand, WalkUpright, or moving fast) |
 | 401003 | `SPORT_ERR_PRECONDITION` | Precondition failed |
 
-All codes: [Error Codes](Go2-1.1.15-Error-Codes).
+All codes: [Error Codes](Go2-Error-Codes).
 
 ## Compatibility notes
 

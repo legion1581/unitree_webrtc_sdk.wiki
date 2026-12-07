@@ -1,4 +1,4 @@
-# Wireless Controller · Go2 1.1.15
+# Wireless Controller · Go2
 
 A virtual remote: publishes joystick and button state on `rt/wirelesscontroller`, like the app's on-screen joystick. The robot reacts to it as it reacts to the physical remote.
 

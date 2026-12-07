@@ -1,10 +1,10 @@
-# Audio Hub · Go2 1.1.15
+# Audio Hub · Go2
 
 The robot speaker's audio library (upload, play, pause, delete), the megaphone, and the built-in voice clips.
 
 | | |
 |---|---|
-| Service | `audiohub` (audio_hub 1.3.1.1, `rt/api/audiohub/request`) |
+| Service | `audiohub` (`rt/api/audiohub/request`) |
 | Client | `unitree_webrtc_sdk.go2.audiohub.audiohub_client.AudioHubClient` |
 | Async twin | `AsyncAudioHubClient` |
 | Constants | `unitree_webrtc_sdk.go2.audiohub.audiohub_api` |
@@ -13,7 +13,7 @@ The robot speaker's audio library (upload, play, pause, delete), the megaphone, 
 
 Replies use code `0` for success and `1` for a rejected request, unless noted. The service does not answer api_id 1 or api_ids outside its ranges.
 
-To stream live audio from your computer instead of uploading files, see `AudioPlayer` on [Media](Go2-1.1.15-Media).
+To stream live audio from your computer instead of uploading files, see `AudioPlayer` on [Media](Go2-Media).
 
 ## API overview
 
@@ -36,7 +36,7 @@ To stream live audio from your computer instead of uploading files, see `AudioPl
 | `PlayLongCorpus(corpus_name)` | 5001 | `{"corpus_name": str}` | code |
 | `StopLongCorpus()` | 5003 | – | code |
 
-api_ids 1005 (previous) and 1006 (next) are not served on 1.1.15 (no reply).
+api_ids 1005 (previous) and 1006 (next) are not served (no reply).
 
 ## Library
 

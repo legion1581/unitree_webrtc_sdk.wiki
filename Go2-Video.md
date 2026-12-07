@@ -1,13 +1,13 @@
-# Video · Go2 1.1.15
+# Video · Go2
 
 Front camera: single full-HD JPEG snapshots over RPC (`VideoClient`), and the live H.264 stream over the WebRTC video track (`VideoStream`).
 
 | | |
 |---|---|
-| Service | `videohub` (video_hub 1.0.9.1, `rt/api/videohub/request`) |
+| Service | `videohub` (`rt/api/videohub/request`) |
 | Client | `unitree_webrtc_sdk.go2.video.video_client.VideoClient` |
 | Async twin | `AsyncVideoClient` |
-| Live stream | `unitree_webrtc_sdk.media.VideoStream`, see [Media](Go2-1.1.15-Media#videostream) |
+| Live stream | `unitree_webrtc_sdk.media.VideoStream`, see [Media](Go2-Media#videostream) |
 | In unitree_sdk2py | yes (`unitree_sdk2py.go2.video.video_client`) |
 
 ## VideoClient
@@ -55,7 +55,7 @@ with VideoStream() as stream:        # switches the robot's video track on
     img = stream.Read(timeout=2)     # numpy BGR array or None
 ```
 
-Full reference: [Media](Go2-1.1.15-Media#videostream).
+Full reference: [Media](Go2-Media#videostream).
 
 | | `GetImageSample` | `VideoStream` |
 |---|---|---|

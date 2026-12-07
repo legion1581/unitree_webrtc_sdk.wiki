@@ -1,10 +1,10 @@
-# UWB Tracking · Go2 1.1.15
+# UWB Tracking · Go2
 
 UWB follow mode ("utrack"): the robot follows the UWB tag in the remote.
 
 | | |
 |---|---|
-| Service | `uwbswitch` (utrack 1.1.7.0, `rt/api/uwbswitch/request`) |
+| Service | `uwbswitch` (`rt/api/uwbswitch/request`) |
 | Client | `unitree_webrtc_sdk.go2.utrack.utrack_client.UtrackClient` |
 | Async twin | `AsyncUtrackClient` |
 | Constants | `unitree_webrtc_sdk.go2.utrack.utrack_api` |

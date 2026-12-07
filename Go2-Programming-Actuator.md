@@ -1,10 +1,10 @@
-# Programming Actuator · Go2 1.1.15
+# Programming Actuator · Go2
 
 Runs the app's "graphical programming" programs: Python programs bound to remote hotkeys and run on the robot when the hotkey is pressed.
 
 | | |
 |---|---|
-| Service | `programming_actuator` (programming_actuator 1.0.5.5, `rt/api/programming_actuator/request`) |
+| Service | `programming_actuator` (`rt/api/programming_actuator/request`) |
 | Client | `unitree_webrtc_sdk.go2.programming_actuator.programming_actuator_client.ProgrammingActuatorClient` |
 | Async twin | `AsyncProgrammingActuatorClient` |
 | Constants | `unitree_webrtc_sdk.go2.programming_actuator.programming_actuator_api` |
@@ -67,4 +67,4 @@ conn.close()
 
 ## Topics
 
-`rt/programming_actuator/command` and `rt/programming_actuator/feedback` (`PROGRAMMING_ACTUATOR_COMMAND_TOPIC`, `PROGRAMMING_ACTUATOR_FEEDBACK_TOPIC`) are forwarded by the bridge. The 1.1.15 programming service does not publish on them.
+`rt/programming_actuator/command` and `rt/programming_actuator/feedback` (`PROGRAMMING_ACTUATOR_COMMAND_TOPIC`, `PROGRAMMING_ACTUATOR_FEEDBACK_TOPIC`) are forwarded by the bridge. The programming service does not publish on them.

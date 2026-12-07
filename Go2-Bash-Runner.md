@@ -1,6 +1,6 @@
-# Bash Runner · Go2 1.1.15
+# Bash Runner · Go2
 
-Runs whitelisted maintenance scripts on the robot (`BashRunnerClient`), and reads or writes the assistant's free-text note (`AssistantRecorderClient`). One robot service (bashrunner 1.0.3.1) serves both.
+Runs whitelisted maintenance scripts on the robot (`BashRunnerClient`), and reads or writes the assistant's free-text note (`AssistantRecorderClient`). One robot service serves both.
 
 | | |
 |---|---|
@@ -35,7 +35,7 @@ Runs `<name>` with the given arguments, but only if `<name>` is in the whitelist
 
 Scripts can take several seconds. Use `SetTimeout(10)`.
 
-### Whitelist on 1.1.15
+### Whitelist
 
 Information (`BASHRUNNER_SCRIPTS_INFO`):
 
@@ -54,7 +54,7 @@ Actions (`BASHRUNNER_SCRIPTS_ACTION`):
 | Script | Effect |
 |---|---|
 | `run_test.sh` | Starts the self test. Replies at once with `{"type": "command execution", "info": "test is running"}`; the output streams on `rt/selftest`. |
-| `start_sport_mode.sh`, `stop_sport_mode.sh` | Start or stop the legacy `sport_mode` service |
+| `start_sport_mode.sh`, `stop_sport_mode.sh` | Start or stop the `sport_mode` service |
 | `set_remote_id.sh <id>` | Change the remote (clicker) id |
 | `demarcate_turnon_clicker.sh`, `demarcate_turnoff_clicker.sh` | Turn the remote (clicker) link on or off |
 | `demarcate_all_joints_0.sh`, `demarcate_all_joint_zerotorque.sh`, `demarcate_front_joints_12.sh`, `demarcate_rear_joints_12.sh`, `demarcate_imu.sh`, `demarcate_imu_zerotorque.sh`, `demarcate_save.sh` | **Joint and IMU calibration.** These rewrite the robot's calibration and cannot be undone. Run them only as part of a proper calibration procedure. |

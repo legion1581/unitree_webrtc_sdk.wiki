@@ -1,4 +1,4 @@
-# Media · Go2 1.1.15
+# Media · Go2
 
 Live camera video, the robot microphone, and audio playback on the robot speaker, all over WebRTC media tracks.
 
@@ -64,7 +64,7 @@ async for frame in vs.frames():
     img = frame.to_ndarray(format="bgr24")
 ```
 
-For single full-resolution stills, use `VideoClient.GetImageSample()` ([Video](Go2-1.1.15-Video)).
+For single full-resolution stills, use `VideoClient.GetImageSample()` ([Video](Go2-Video)).
 
 ## AudioReceiver
 
@@ -115,7 +115,7 @@ Plays local audio files (any format PyAV reads, for example wav or mp3) on the r
 - keep the same `AudioPlayer` and connection for several files;
 - lowering `warmup` can cut off the start of the first file.
 
-For one-shot clips without the warm-up delay, upload the file with [`AudioHubClient.UploadAudioFile`](Go2-1.1.15-Audio-Hub#uploadaudiofileaudio-namenone-progressnone) and play it by UUID.
+For one-shot clips without the warm-up delay, upload the file with [`AudioHubClient.UploadAudioFile`](Go2-Audio-Hub#uploadaudiofileaudio-namenone-progressnone) and play it by UUID.
 
 ```python
 from unitree_webrtc_sdk.media import AudioPlayer

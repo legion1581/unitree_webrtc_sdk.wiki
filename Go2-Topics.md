@@ -1,6 +1,6 @@
-# Topics · Go2 1.1.15
+# Topics · Go2
 
-Every topic the Go2 1.1.15 `webrtc_bridge` forwards on the data channel, with its fields. For how to subscribe, see [Topics and Streams](Topics-and-Streams).
+Every topic the Go2 `webrtc_bridge` forwards on the data channel, with its fields. For how to subscribe, see [Topics and Streams](Topics-and-Streams).
 
 ```python
 from unitree_webrtc_sdk import ChannelSubscriber
@@ -18,25 +18,25 @@ sub.Init(lambda msg: print(msg.position, msg.error_code))
 | `rt/lowstate` | `rt/lf/lowstate` | struct | IMU, motors, battery, foot force | [below](#rtlowstate) |
 | `rt/sportmodestate` | `rt/lf/sportmodestate` | struct | Body state, odometry, motion mode | [below](#rtsportmodestate) |
 | `rt/multiplestate` | | string (JSON) | Volume, brightness, speed level, switches | [below](#rtmultiplestate) |
-| `rt/servicestate` | | string | Service status reports | [Robot State](Go2-1.1.15-Robot-State#setreportfreqinterval-duration) |
-| `rt/utlidar/voxel_map_compressed` | | struct (decoded) | Lidar voxel map | [Lidar](Go2-1.1.15-Lidar) |
-| `rt/utlidar/robot_pose` | | struct | Lidar odometry pose | [Lidar](Go2-1.1.15-Lidar#rtutlidarrobot_pose) |
-| `rt/utlidar/lidar_state` | | struct | Lidar status | [Lidar](Go2-1.1.15-Lidar#rtutlidarlidar_state) |
-| `rt/uwbstate` | | struct | UWB tag state | [UWB Tracking](Go2-1.1.15-UWB-Tracking#rtuwbstate) |
-| `rt/uwbswitch` | | struct | UWB follow switch | [UWB Tracking](Go2-1.1.15-UWB-Tracking#rtuwbswitch) |
-| `rt/audiohub/player/state` | | string (JSON) | Audio player state, every 250 ms | [Audio Hub](Go2-1.1.15-Audio-Hub#player-state-topic) |
-| `rt/selftest` | | string | Self-test output lines | [Bash Runner](Go2-1.1.15-Bash-Runner#self-test) |
-| `rt/gptflowfeedback` | | string (JSON) | Voice assistant answers | [GPT](Go2-1.1.15-GPT#rtgptflowfeedback) |
-| `rt/pet/flowfeedback` | | string (JSON) | AI pet answers | [Pet](Go2-1.1.15-Pet#rtpetflowfeedback) |
-| `rt/public_network_status` | | string (JSON) | Internet uplink status | [4G](Go2-1.1.15-4G#network-status-topic) |
-| `rt/lf/battery_alarm` | | struct | Battery alarm state; also reported in the fault list | [Error Codes](Go2-1.1.15-Error-Codes#robot-fault-reports) |
+| `rt/servicestate` | | string | Service status reports | [Robot State](Go2-Robot-State#setreportfreqinterval-duration) |
+| `rt/utlidar/voxel_map_compressed` | | struct (decoded) | Lidar voxel map | [Lidar](Go2-Lidar) |
+| `rt/utlidar/robot_pose` | | struct | Lidar odometry pose | [Lidar](Go2-Lidar#rtutlidarrobot_pose) |
+| `rt/utlidar/lidar_state` | | struct | Lidar status | [Lidar](Go2-Lidar#rtutlidarlidar_state) |
+| `rt/uwbstate` | | struct | UWB tag state | [UWB Tracking](Go2-UWB-Tracking#rtuwbstate) |
+| `rt/uwbswitch` | | struct | UWB follow switch | [UWB Tracking](Go2-UWB-Tracking#rtuwbswitch) |
+| `rt/audiohub/player/state` | | string (JSON) | Audio player state, every 250 ms | [Audio Hub](Go2-Audio-Hub#player-state-topic) |
+| `rt/selftest` | | string | Self-test output lines | [Bash Runner](Go2-Bash-Runner#self-test) |
+| `rt/gptflowfeedback` | | string (JSON) | Voice assistant answers | [GPT](Go2-GPT#rtgptflowfeedback) |
+| `rt/pet/flowfeedback` | | string (JSON) | AI pet answers | [Pet](Go2-Pet#rtpetflowfeedback) |
+| `rt/public_network_status` | | string (JSON) | Internet uplink status | [4G](Go2-4G#network-status-topic) |
+| `rt/lf/battery_alarm` | | struct | Battery alarm state; also reported in the fault list | [Error Codes](Go2-Error-Codes#robot-fault-reports) |
 
 Topics that clients publish:
 
 | Topic | Payload | Helper |
 |---|---|---|
-| `rt/wirelesscontroller` | `{"lx", "ly", "rx", "ry", "keys"}` | [Wireless Controller](Go2-1.1.15-Wireless-Controller) |
-| `rt/utlidar/switch` | `"on"` / `"off"` | [`LidarClient.SwitchSet`](Go2-1.1.15-Lidar#lidarclient) |
+| `rt/wirelesscontroller` | `{"lx", "ly", "rx", "ry", "keys"}` | [Wireless Controller](Go2-Wireless-Controller) |
+| `rt/utlidar/switch` | `"on"` / `"off"` | [`LidarClient.SwitchSet`](Go2-Lidar#lidarclient) |
 
 ## rt/lowstate
 
@@ -86,11 +86,11 @@ Subscribe as `rt/sportmodestate`; the bridge forwards the low-rate copy `rt/lf/s
 | Field | Type | Description |
 |---|---|---|
 | `stamp` | struct | Time stamp (`sec`, `nanosec`) |
-| `error_code` | int | **Current motion mode code under mcf.** See [Sport: current motion mode](Go2-1.1.15-Sport#current-motion-mode) |
+| `error_code` | int | **Current motion mode code under mcf.** See [Sport: current motion mode](Go2-Sport#current-motion-mode) |
 | `imu_state` | struct | See [IMU state](#imu-state) |
-| `mode` | int | Legacy mode enum. **Always 0 under mcf (firmware 1.1.15).** |
-| `progress` | float | Legacy action progress |
-| `gait_type` | int | Legacy gait type |
+| `mode` | int | Always 0; the current mode is in `error_code` |
+| `progress` | float | Not used |
+| `gait_type` | int | Not used |
 | `foot_raise_height` | float | Foot raise height, m |
 | `position` | float[3] | Odometry position x, y, z, m |
 | `body_height` | float | Body height, m |
@@ -101,7 +101,7 @@ Subscribe as `rt/sportmodestate`; the bridge forwards the low-rate copy `rt/lf/s
 | `foot_position_body` | float[12] | Foot positions in the body frame (x, y, z per foot), m |
 | `foot_speed_body` | float[12] | Foot velocities in the body frame, m/s |
 
-Decode the motion mode with `SportModeMonitor` (see [Sport](Go2-1.1.15-Sport#sportmodemonitor)):
+Decode the motion mode with `SportModeMonitor` (see [Sport](Go2-Sport#sportmodemonitor)):
 
 ```python
 from unitree_webrtc_sdk.go2.sport.sport_state import SportModeMonitor
@@ -141,10 +141,10 @@ The bridge also forwards these. The SDK has no wrapper for them, and their paylo
 |---|---|
 | `rt/uslam/client_command`, `rt/uslam/server_log`, `rt/uslam/frontend/cloud_world_ds`, `rt/uslam/frontend/odom`, `rt/uslam/localization/odom`, `rt/uslam/localization/cloud_world`, `rt/uslam/navigation/global_path`, `rt/qt_command`, `rt/qt_notice`, `rt/qt_add_node`, `rt/qt_add_edge`, `rt/query_result_node`, `rt/query_result_edge`, `rt/lio_sam_ros2/mapping/odometry`, `rt/pctoimage_local` | The app's lidar mapping, localisation and navigation features |
 | `rt/arm_Command`, `rt/arm_Feedback` | D1 arm accessory |
-| `rt/programming_actuator/command`, `rt/programming_actuator/feedback` | Not used by the 1.1.15 programming service |
-| `rt/gas_sensor` | Gas sensor accessory; nothing publishes it on 1.1.15 |
+| `rt/programming_actuator/command`, `rt/programming_actuator/feedback` | Not used by the programming service |
+| `rt/gas_sensor` | Gas sensor accessory; nothing publishes it |
 
-Topics the bridge uses internally (camera and audio streams, session state) are carried as media tracks or handled by the bridge itself. Use [Media](Go2-1.1.15-Media) for camera and audio.
+Topics the bridge uses internally (camera and audio streams, session state) are carried as media tracks or handled by the bridge itself. Use [Media](Go2-Media) for camera and audio.
 
 ## Not available over WebRTC
 
@@ -154,4 +154,4 @@ Topics the bridge uses internally (camera and audio streams, session state) are 
 | `rt/lowstate`, `rt/sportmodestate` at full rate | Only the low-rate `lf` copies are forwarded |
 | `rt/utlidar/cloud`, `rt/utlidar/cloud_deskewed`, `rt/utlidar/height_map_array`, `rt/utlidar/range_info` | Not forwarded; use the voxel map |
 | `rt/config_change_status` | Not forwarded; poll `ConfigClient.Meta` |
-| `rt/errorlist` | Not forwarded as a topic; faults arrive through `RobotConnection.on_error` ([Error Codes](Go2-1.1.15-Error-Codes#robot-fault-reports)) |
+| `rt/errorlist` | Not forwarded as a topic; faults arrive through `RobotConnection.on_error` ([Error Codes](Go2-Error-Codes#robot-fault-reports)) |

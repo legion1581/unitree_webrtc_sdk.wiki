@@ -1,10 +1,10 @@
-# Remote Connection · Go2 1.1.15
+# Remote Connection · Go2
 
 The robot's cloud / remote-access switch: whether the robot can be reached through the Unitree cloud (the app's remote mode and the SDK's `Remote` method).
 
 | | |
 |---|---|
-| Service | `rm_con` (`rt/api/rm_con/request`), answered by the WebRTC bridge itself (webrtc_bridge 1.5.1.2) |
+| Service | `rm_con` (`rt/api/rm_con/request`), answered by the WebRTC bridge itself |
 | Client | `unitree_webrtc_sdk.go2.remote_connection.remote_connection_client.RemoteConnectionClient` |
 | Async twin | `AsyncRemoteConnectionClient` |
 | Constants | `RM_CON_ON = 2`, `RM_CON_OFF = 1` in `remote_connection_client` |

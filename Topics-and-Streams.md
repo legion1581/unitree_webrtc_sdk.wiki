@@ -1,8 +1,8 @@
 # Topics and Streams
 
-The robot's `webrtc_bridge` forwards selected DDS topics over the WebRTC data channel. Camera video and audio travel as WebRTC media tracks. This page explains the general mechanics. The list of topics, their fields and the media details are firmware-specific:
+The robot's `webrtc_bridge` forwards selected DDS topics over the WebRTC data channel. Camera video and audio travel as WebRTC media tracks. This page explains the general mechanics. The list of topics, their fields and the media details are robot-specific:
 
-- Go2 1.1.15: [Topics](Go2-1.1.15-Topics), [Media](Go2-1.1.15-Media), [Lidar](Go2-1.1.15-Lidar), [Wireless Controller](Go2-1.1.15-Wireless-Controller)
+- Go2: [Topics](Go2-Topics), [Media](Go2-Media), [Lidar](Go2-Lidar), [Wireless Controller](Go2-Wireless-Controller)
 
 ## ChannelSubscriber
 
@@ -79,7 +79,7 @@ ChannelPublisher(name, type=None, connection=None)
 | `Write(msg, timeout=None) -> bool` | Send `msg` (dict, `Msg`, a dataclass, or a string) as JSON on the topic. Returns `True` once queued. Raises `ConnectionError` when the data channel is closed. |
 | `Close()` | Does nothing. |
 
-The bridge accepts only a few topics **from** clients, for example the virtual remote and the lidar switch. The helper classes on the firmware pages (`WirelessController`, `LidarClient.SwitchSet`) use these for you.
+The bridge accepts only a few topics **from** clients, for example the virtual remote and the lidar switch. The helper classes on the robot pages (`WirelessController`, `LidarClient.SwitchSet`) use these for you.
 
 ## Messages
 
@@ -105,7 +105,7 @@ The camera image (H.264) and the robot microphone (Opus) arrive as WebRTC media 
 | `unitree_webrtc_sdk.media.AudioReceiver` | Microphone frames (`av.AudioFrame`) |
 | `unitree_webrtc_sdk.media.AudioPlayer` | Play local audio files on the robot speaker |
 
-Details and examples: [Go2 1.1.15 Media](Go2-1.1.15-Media).
+Details and examples: [Go2 Media](Go2-Media).
 
 ## Low-level access
 

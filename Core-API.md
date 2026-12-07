@@ -72,7 +72,7 @@ Service clients and `ChannelSubscriber` are built on these methods. You rarely n
 | `set_media_channel(kind, on)` | Ask the robot to start or stop sending `"video"` or `"audio"`. |
 | `add_track(track)` | Send a local aiortc audio `MediaStreamTrack` to the robot. |
 
-`VideoStream`, `AudioReceiver` and `AudioPlayer` wrap these. See the firmware's Media page, for example [Go2 1.1.15 Media](Go2-1.1.15-Media).
+`VideoStream`, `AudioReceiver` and `AudioPlayer` wrap these. See each robot's Media page, for example [Go2 Media](Go2-Media).
 
 ### Robot faults
 
@@ -91,7 +91,7 @@ Every service client derives from `Client` and has these methods in addition to 
 | `SetTimeout(seconds)` | `None` | RPC timeout for this client. Default: the connection's `request_timeout` (5 s). |
 | `GetTimeout()` | `float` | Current timeout. |
 | `GetApiVersion()` | `str` | Client API version (set by `Init`). |
-| `GetServerApiVersion()` | `(code, str)` | Ask the service for its API version (api_id 1). Only some services answer. See the firmware's overview page. |
+| `GetServerApiVersion()` | `(code, str)` | Ask the service for its API version (api_id 1). Only some services answer. See each robot's overview page. |
 | `IsApiRegistered(apiId)` | `bool` | |
 | `CallApi(apiId, parameter=None, noReply=False)` | `(code, reply)` | Call **any** api_id of the service, registered or not. `parameter` is a dict, a list or a ready JSON string. A dict or list is JSON-encoded, and the reply is JSON-decoded when possible. With `noReply=True` it returns `(code, None)` without waiting. |
 | `connection` | `RobotConnection` | The robot this client talks to (property). |
@@ -165,7 +165,7 @@ msg.imu_state.rpy[0]            # same as msg["imu_state"]["rpy"][0]
 msg.get("foot_force")
 ```
 
-Accessing an unknown attribute raises `AttributeError`. Strings and numbers are delivered unchanged. Topics that carry a JSON **string** must be decoded with `json.loads` first; the firmware's Topics page says which ones do.
+Accessing an unknown attribute raises `AttributeError`. Strings and numbers are delivered unchanged. Topics that carry a JSON **string** must be decoded with `json.loads` first; each robot's Topics page says which ones do.
 
 ## Errors and descriptions
 
@@ -197,7 +197,7 @@ if code != 0:
 | 3206 | `RPC_ERR_SERVER_LEASE_NOT_EXIST` | Lease does not exist |
 | 3207 | `RPC_ERR_SERVER_LEASE_EXIST` | Lease already exists |
 
-Service-specific codes are listed per firmware, for example [Go2 1.1.15 Error Codes](Go2-1.1.15-Error-Codes).
+Service-specific codes are listed per robot, for example [Go2 Error Codes](Go2-Error-Codes).
 
 ## RobotType
 

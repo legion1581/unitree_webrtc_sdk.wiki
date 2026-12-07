@@ -1,10 +1,10 @@
-# VUI · Go2 1.1.15
+# VUI · Go2
 
 Voice module power, speaker volume, head-light brightness, body LED and GPS switch.
 
 | | |
 |---|---|
-| Service | `vui` (vui_service 1.0.6.9, `rt/api/vui/request`) |
+| Service | `vui` (`rt/api/vui/request`) |
 | Client | `unitree_webrtc_sdk.go2.vui.vui_client.VuiClient` |
 | Async twin | `AsyncVuiClient` (`QuitLed` is a plain method in both) |
 | Constants | `unitree_webrtc_sdk.go2.vui.vui_api` (`VUI_API_ID_*`, `VUI_LED_COLORS`, `VUI_COLOR`) |
@@ -89,4 +89,4 @@ conn.close()
 
 ## Relation to other services
 
-While the [Audio Hub](Go2-1.1.15-Audio-Hub) plays a file, it switches the voice module off and on again through this service. The current volume and brightness are also published on `rt/multiplestate` (see [Topics](Go2-1.1.15-Topics#rtmultiplestate)).
+While the [Audio Hub](Go2-Audio-Hub) plays a file, it switches the voice module off and on again through this service. The current volume and brightness are also published on `rt/multiplestate` (see [Topics](Go2-Topics#rtmultiplestate)).

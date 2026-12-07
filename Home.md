@@ -8,7 +8,7 @@ You can therefore use the SDK API from any machine that can reach the robot: ove
 
 | | |
 |---|---|
-| Implemented robots | **Go2** (firmware 1.1.15) |
+| Implemented robots | **Go2** |
 | Planned | G1, R1, H2, As2 |
 | Python | 3.10 or newer |
 | Transport | `unitree_webrtc_connect >= 2.3.0` |
@@ -45,17 +45,21 @@ print(vui.GetVolume())                  # (0, 5)
 conn.close()
 ```
 
-## Choose your firmware
+## Robots
 
-The API documentation is written per robot firmware, because services, api_ids and behaviour change between releases. Pick the firmware your robot runs. The Unitree app shows the installed firmware version in the robot's settings.
+The SDK targets the latest firmware of every robot.
 
-| Robot | Firmware | Status | Docs |
-|---|---|---|---|
-| Go2 | 1.1.15 | current | [Go2 firmware 1.1.15](Go2-1.1.15) |
+| Robot | Status | Docs |
+|---|---|---|
+| Go2 (Air / Pro / EDU) | supported | [Go2](Go2) |
+| G1 | planned | |
+| R1 | planned | |
+| H2 | planned | |
+| As2 | planned | |
 
 ## General pages
 
-These pages apply to every robot and firmware.
+These pages apply to every robot.
 
 - [Getting Started](Getting-Started): connection methods, `RobotConnection`, the AES key, blocking and async clients, logging.
 - [Core API](Core-API): reference for `RobotConnection`, the common client methods, `Msg`, errors and logging.
@@ -65,13 +69,4 @@ These pages apply to every robot and firmware.
 
 ## Return-value convention
 
-Like `unitree_sdk2py`, every request method returns the RPC status code (`0` = success), and every getter returns `(code, value)`. A non-zero code is either a transport/client error (`31xx`), a server error (`32xx`) or a service-specific code. `rpc_error_description(code)` turns any of them into text. See the firmware's *Error Codes* page.
-
-## Adding a firmware to the docs
-
-Each firmware has its own set of pages, named `<Robot>-<firmware>-<Area>` (for example `Go2-1.1.15-Sport`), plus a landing page `<Robot>-<firmware>`. To document a new firmware:
-
-1. Copy every `Go2-1.1.15*.md` file to the new prefix, for example `Go2-1.1.16*.md`.
-2. In the copies, replace `1.1.15` with the new version and edit what changed.
-3. Add a row to the table above and mark the old row as `previous`.
-4. In `_Sidebar.md`, add a new `<details>` block (a commented template is already there) and change the old block from `<details open>` to `<details>`.
+Like `unitree_sdk2py`, every request method returns the RPC status code (`0` = success), and every getter returns `(code, value)`. A non-zero code is either a transport/client error (`31xx`), a server error (`32xx`) or a service-specific code. `rpc_error_description(code)` turns any of them into text. See each robot's *Error Codes* page, for example [Go2 Error Codes](Go2-Error-Codes).
