@@ -27,7 +27,7 @@ The service does not answer api_id 1 (`GetServerApiVersion` times out) or unknow
 | `GetGpsSwitch()` *(extension)* | 1010 | – | `(code, int)` | |
 | `SetGpsSwitch(enable)` *(extension)* | 1011 | `{"enable": 0 \| 1}` | code | Persistent |
 
-*Extension* = not in the official `unitree_sdk2py` `VuiClient`.
+*Extension* = extra robot function.
 
 ## Methods
 

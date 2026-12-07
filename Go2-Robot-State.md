@@ -10,7 +10,6 @@ Service supervisor: list the robot's services, start and stop them, and get peri
 | Constants | `unitree_webrtc_sdk.go2.robot_state.robot_state_api` |
 | Report topic | `rt/servicestate` |
 | API version | Server reports `1.0.0.2` (answers `GetServerApiVersion`) |
-| In unitree_sdk2py | yes |
 
 ## API overview
 

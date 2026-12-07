@@ -17,7 +17,7 @@ from unitree_webrtc_sdk import (
 | `unitree_webrtc_sdk.core.msg` | `Msg`, `MsgList`, `to_msg` |
 | `unitree_webrtc_sdk.core.robot_type` | `RobotType` |
 | `unitree_webrtc_sdk.rpc.client` | `Client` (async base of every service client), `make_blocking` |
-| `unitree_webrtc_sdk.rpc.internal` | RPC constants (`RPC_ERR_*`, same as `unitree_sdk2py.rpc.internal`), `rpc_error_description` |
+| `unitree_webrtc_sdk.rpc.internal` | RPC constants (`RPC_ERR_*`), `rpc_error_description` |
 | `unitree_webrtc_sdk.media` | `VideoStream`, `AudioReceiver`, `AudioPlayer` |
 | `unitree_webrtc_sdk.comm.motion_switcher` | `MotionSwitcherClient` |
 | `unitree_webrtc_sdk.go2.*` | Go2 service clients and helpers |

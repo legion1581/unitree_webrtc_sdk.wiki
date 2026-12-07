@@ -8,7 +8,6 @@ Front camera: single full-HD JPEG snapshots over RPC (`VideoClient`), and the li
 | Client | `unitree_webrtc_sdk.go2.video.video_client.VideoClient` |
 | Async twin | `AsyncVideoClient` |
 | Live stream | `unitree_webrtc_sdk.media.VideoStream`, see [Media](Go2-Media#videostream) |
-| In unitree_sdk2py | yes (`unitree_sdk2py.go2.video.video_client`) |
 
 ## VideoClient
 

@@ -7,7 +7,6 @@ The L1 lidar over WebRTC: the compressed 3-D voxel map around the robot, the lid
 | Helper | `unitree_webrtc_sdk.go2.lidar.lidar_client.LidarClient` |
 | Constants | `unitree_webrtc_sdk.go2.lidar.lidar_api` |
 | Topics | `rt/utlidar/voxel_map_compressed`, `rt/utlidar/robot_pose`, `rt/utlidar/lidar_state`, `rt/utlidar/switch` |
-| In unitree_sdk2py | no (DDS has the raw point clouds instead) |
 
 Raw point clouds (`rt/utlidar/cloud`, `rt/utlidar/cloud_deskewed`) and the height map are **not** forwarded over WebRTC. The voxel map is what the app displays.
 

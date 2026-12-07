@@ -1,40 +1,12 @@
-# Porting from unitree_sdk2py
+# Porting from DDS
 
-`unitree_webrtc_sdk` keeps the module layout, class names, method names, arguments and return values of `unitree_sdk2py`. Porting a high-level DDS program usually takes three edits:
+Existing Python DDS client code ports with three edits:
 
-1. Replace the import prefix `unitree_sdk2py` with `unitree_webrtc_sdk`.
+1. Change the import prefix to `unitree_webrtc_sdk` (clients live under `unitree_webrtc_sdk.<robot>.<service>`, shared ones under `unitree_webrtc_sdk.comm`).
 2. Replace `ChannelFactoryInitialize(0, "eth0")` with a `RobotConnection` and `ChannelFactoryInitialize(conn)`.
 3. Drop the IDL type imports. Messages are dicts with attribute access, and the type argument is ignored.
 
-## Side by side
-
-DDS (`unitree_sdk2py`):
-
-```python
-import time
-from unitree_sdk2py.core.channel import ChannelFactoryInitialize, ChannelSubscriber
-from unitree_sdk2py.idl.unitree_go.msg.dds_ import SportModeState_
-from unitree_sdk2py.go2.sport.sport_client import SportClient
-
-ChannelFactoryInitialize(0, "eth0")
-
-def on_state(msg: SportModeState_):
-    print(msg.position, msg.imu_state.rpy)
-
-sub = ChannelSubscriber("rt/sportmodestate", SportModeState_)
-sub.Init(on_state, 10)
-
-sport = SportClient()
-sport.SetTimeout(10.0)
-sport.Init()
-sport.StandUp()
-for _ in range(40):
-    sport.Move(0.3, 0, 0)
-    time.sleep(0.05)
-sport.StopMove()
-```
-
-WebRTC (`unitree_webrtc_sdk`):
+## Example
 
 ```python
 import time
@@ -62,22 +34,6 @@ sport.StopMove()
 
 conn.close()
 ```
-
-## Module map
-
-| unitree_sdk2py | unitree_webrtc_sdk |
-|---|---|
-| `unitree_sdk2py.core.channel` | `unitree_webrtc_sdk.core.channel` (also exported from the package root) |
-| `unitree_sdk2py.rpc.internal` | `unitree_webrtc_sdk.rpc.internal` |
-| `unitree_sdk2py.comm.motion_switcher.motion_switcher_client` | `unitree_webrtc_sdk.comm.motion_switcher.motion_switcher_client` |
-| `unitree_sdk2py.go2.sport.sport_client` / `sport_api` | `unitree_webrtc_sdk.go2.sport.sport_client` / `sport_api` |
-| `unitree_sdk2py.go2.vui.vui_client` | `unitree_webrtc_sdk.go2.vui.vui_client` |
-| `unitree_sdk2py.go2.robot_state.robot_state_client` | `unitree_webrtc_sdk.go2.robot_state.robot_state_client` |
-| `unitree_sdk2py.go2.obstacles_avoid.obstacles_avoid_client` | `unitree_webrtc_sdk.go2.obstacles_avoid.obstacles_avoid_client` |
-| `unitree_sdk2py.go2.video.video_client` | `unitree_webrtc_sdk.go2.video.video_client` |
-| `unitree_sdk2py.idl.*` | not needed (messages are `Msg` dicts) |
-
-Clients that are not in the official Python SDK live next to these under `unitree_webrtc_sdk.go2.*`: `audiohub`, `bashrunner`, `config`, `utrack`, `programming_actuator`, `fourg`, `gpt`, `pet`, `remote_connection`, `lidar`, `wireless_controller`. Some of them follow the C++ SDK classes of the same name (`ConfigClient`, `BashRunnerClient`, `UtrackClient`).
 
 ## Topic names
 
@@ -123,4 +79,4 @@ These are robot facts, not WebRTC limits, but they affect old Go2 sport code:
 
 ## Extensions
 
-Methods that `unitree_sdk2py` does not have are marked *extension* on the robot pages, for example `SportClient.RageMode`, `VuiClient.SetLed` and `MotionSwitcherClient.SetDefaultMode`. Every client also has `CallApi(apiId, parameter)` for raw api_ids.
+Methods marked *extension* on the robot pages are extra robot functions, for example `SportClient.RageMode`, `VuiClient.SetLed` and `MotionSwitcherClient.SetDefaultMode`. Every client also has `CallApi(apiId, parameter)` for raw api_ids.

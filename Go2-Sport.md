@@ -121,7 +121,7 @@ All methods return the RPC code (`0` = accepted). Getters return `(code, value)`
 
 **Gated** = listed in `SPORT_API_IDS_TRICK_GATED`; see [Trick gating](#trick-gating).
 
-*Extension* = not in the official `unitree_sdk2py` `SportClient`.
+*Extension* = extra robot function.
 
 ### Other api_ids on mcf
 

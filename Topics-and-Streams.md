@@ -6,7 +6,7 @@ The robot's `webrtc_bridge` forwards selected DDS topics over the WebRTC data ch
 
 ## ChannelSubscriber
 
-Same shape as `unitree_sdk2py.core.channel.ChannelSubscriber`:
+DDS-style subscriber:
 
 ```python
 ChannelSubscriber(name, type=None, connection=None, raw=False)

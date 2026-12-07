@@ -5,7 +5,7 @@
 - [Getting Started](Getting-Started)
 - [Core API](Core-API)
 - [Topics and Streams](Topics-and-Streams)
-- [Porting from unitree_sdk2py](Porting-from-unitree_sdk2py)
+- [Porting from DDS](Porting-from-DDS)
 - [Multi-Robot](Multi-Robot)
 
 **Robots**

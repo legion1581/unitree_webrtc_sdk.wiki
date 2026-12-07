@@ -9,7 +9,6 @@ Lidar-based obstacle avoidance, and driving the robot through the avoidance plan
 | Async twin | `AsyncObstaclesAvoidClient` (the `Move*` methods are plain methods in both) |
 | Constants | `unitree_webrtc_sdk.go2.obstacles_avoid.obstacles_avoid_api` |
 | API version | `1.0.0.2` (answers `GetServerApiVersion`) |
-| In unitree_sdk2py | yes |
 
 Every request returns code 0. The robot must be standing in a walking mode for the `Move*` commands to have an effect.
 

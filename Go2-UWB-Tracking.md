@@ -10,7 +10,6 @@ UWB follow mode ("utrack"): the robot follows the UWB tag in the remote.
 | Constants | `unitree_webrtc_sdk.go2.utrack.utrack_api` |
 | Topics | `rt/uwbstate`, `rt/uwbswitch` |
 | API version | `1.0.0.1` (answers `GetServerApiVersion`) |
-| In unitree_sdk2py | no (mirrors the C++ `UtrackClient`) |
 
 Every request returns code 0.
 

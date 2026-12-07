@@ -26,25 +26,25 @@ Every client below exists as a blocking class (`SportClient`) and an async twin 
 
 The bridge forwards exactly these RPC services (`rt/api/<service>/request`). Services that are not in this list (for example `slam_operate`) cannot be reached over WebRTC.
 
-| Service | Client class | Module | Page | In unitree_sdk2py |
-|---|---|---|---|---|
-| `sport` | `SportClient` | `go2.sport.sport_client` | [Sport](Go2-Sport) | yes (+ extensions) |
-| `motion_switcher` | `MotionSwitcherClient` | `comm.motion_switcher.motion_switcher_client` | [Motion Switcher](Go2-Motion-Switcher) | yes (+ extensions) |
-| `vui` | `VuiClient` | `go2.vui.vui_client` | [VUI](Go2-VUI) | yes (+ extensions) |
-| `audiohub` | `AudioHubClient` | `go2.audiohub.audiohub_client` | [Audio Hub](Go2-Audio-Hub) | no |
-| `videohub` | `VideoClient` | `go2.video.video_client` | [Video](Go2-Video) | yes |
-| `robot_state` | `RobotStateClient` | `go2.robot_state.robot_state_client` | [Robot State](Go2-Robot-State) | yes |
-| `obstacles_avoid` | `ObstaclesAvoidClient` | `go2.obstacles_avoid.obstacles_avoid_client` | [Obstacles Avoid](Go2-Obstacles-Avoid) | yes |
-| `config` | `ConfigClient` | `go2.config.config_client` | [Config](Go2-Config) | no (C++ SDK) |
-| `bashrunner` | `BashRunnerClient` | `go2.bashrunner.bashrunner_client` | [Bash Runner](Go2-Bash-Runner) | no (C++ SDK) |
-| `assistant_recorder` | `AssistantRecorderClient` | `go2.bashrunner.bashrunner_client` | [Bash Runner](Go2-Bash-Runner#assistantrecorderclient) | no |
-| `uwbswitch` | `UtrackClient` | `go2.utrack.utrack_client` | [UWB Tracking](Go2-UWB-Tracking) | no (C++ SDK) |
-| `programming_actuator` | `ProgrammingActuatorClient` | `go2.programming_actuator.programming_actuator_client` | [Programming Actuator](Go2-Programming-Actuator) | no |
-| `fourg_agent` | `FourGClient` | `go2.fourg.fourg_client` | [4G](Go2-4G) | no |
-| `gpt` | `GptClient` | `go2.gpt.gpt_client` | [GPT](Go2-GPT) | no |
-| `pet` | `PetClient` | `go2.pet.pet_client` | [Pet](Go2-Pet) | no |
-| `rm_con` | `RemoteConnectionClient` | `go2.remote_connection.remote_connection_client` | [Remote Connection](Go2-Remote-Connection) | no |
-| `gas_sensor` | none | | | no. The bridge lists it, but no service answers it; requests time out. |
+| Service | Client class | Module | Page |
+|---|---|---|---|
+| `sport` | `SportClient` | `go2.sport.sport_client` | [Sport](Go2-Sport) |
+| `motion_switcher` | `MotionSwitcherClient` | `comm.motion_switcher.motion_switcher_client` | [Motion Switcher](Go2-Motion-Switcher) |
+| `vui` | `VuiClient` | `go2.vui.vui_client` | [VUI](Go2-VUI) |
+| `audiohub` | `AudioHubClient` | `go2.audiohub.audiohub_client` | [Audio Hub](Go2-Audio-Hub) |
+| `videohub` | `VideoClient` | `go2.video.video_client` | [Video](Go2-Video) |
+| `robot_state` | `RobotStateClient` | `go2.robot_state.robot_state_client` | [Robot State](Go2-Robot-State) |
+| `obstacles_avoid` | `ObstaclesAvoidClient` | `go2.obstacles_avoid.obstacles_avoid_client` | [Obstacles Avoid](Go2-Obstacles-Avoid) |
+| `config` | `ConfigClient` | `go2.config.config_client` | [Config](Go2-Config) |
+| `bashrunner` | `BashRunnerClient` | `go2.bashrunner.bashrunner_client` | [Bash Runner](Go2-Bash-Runner) |
+| `assistant_recorder` | `AssistantRecorderClient` | `go2.bashrunner.bashrunner_client` | [Bash Runner](Go2-Bash-Runner#assistantrecorderclient) |
+| `uwbswitch` | `UtrackClient` | `go2.utrack.utrack_client` | [UWB Tracking](Go2-UWB-Tracking) |
+| `programming_actuator` | `ProgrammingActuatorClient` | `go2.programming_actuator.programming_actuator_client` | [Programming Actuator](Go2-Programming-Actuator) |
+| `fourg_agent` | `FourGClient` | `go2.fourg.fourg_client` | [4G](Go2-4G) |
+| `gpt` | `GptClient` | `go2.gpt.gpt_client` | [GPT](Go2-GPT) |
+| `pet` | `PetClient` | `go2.pet.pet_client` | [Pet](Go2-Pet) |
+| `rm_con` | `RemoteConnectionClient` | `go2.remote_connection.remote_connection_client` | [Remote Connection](Go2-Remote-Connection) |
+| `gas_sensor` | none | | |
 
 All module paths are relative to `unitree_webrtc_sdk.`.
 

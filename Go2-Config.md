@@ -9,7 +9,6 @@ The robot's persistent key/value configuration store. Robot services read settin
 | Async twin | `AsyncConfigClient` |
 | Constants | `unitree_webrtc_sdk.go2.config.config_api` |
 | API version | `1.0.0.1` (answers `GetServerApiVersion`) |
-| In unitree_sdk2py | no (mirrors the C++ `ConfigClient`) |
 
 Entry names are 1 to 64 characters of `[A-Za-z0-9._-]`. Content is a string of at most 8192 bytes, usually JSON. Every change is stored persistently and gets a new epoch.
 

@@ -8,7 +8,6 @@ The AI pet / role-play assistant: a cloud character that talks through the robot
 | Client | `unitree_webrtc_sdk.go2.pet.pet_client.PetClient` |
 | Async twin | `AsyncPetClient` |
 | Feedback topic | `rt/pet/flowfeedback` (`PET_FEEDBACK_TOPIC`) |
-| In unitree_sdk2py | no |
 
 ## Reply format
 

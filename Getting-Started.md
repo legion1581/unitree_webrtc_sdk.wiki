@@ -137,7 +137,7 @@ Every client, `ChannelSubscriber`, `ChannelPublisher` and helper class also acce
 
 A client created without a connection, used before `ChannelFactoryInitialize`, raises `RuntimeError("no connection: ...")` on its first call.
 
-`Init()` must be called on every client before use, as in `unitree_sdk2py`: it registers the api_ids. Calling an api_id that is not registered returns `3103` without sending anything.
+`Init()` must be called on every client before use: it registers the api_ids. Calling an api_id that is not registered returns `3103` without sending anything.
 
 ## Blocking clients and Async clients
 
@@ -247,5 +247,5 @@ Calls on a closed connection do not raise. Request methods return `3102` (send e
 ## Next steps
 
 - [Go2](Go2): Go2 services and topics.
-- [Porting from unitree_sdk2py](Porting-from-unitree_sdk2py): if you have DDS code already.
+- [Porting from DDS](Porting-from-DDS): if you have DDS code already.
 - The `examples/` folder of the repository: one script per service.

@@ -8,7 +8,6 @@ The cloud voice assistant: send a question as text, receive the streamed answer 
 | Client | `unitree_webrtc_sdk.go2.gpt.gpt_client.GptClient` |
 | Async twin | `AsyncGptClient` |
 | Answer topic | `rt/gptflowfeedback` (`GPT_FEEDBACK_TOPIC`) |
-| In unitree_sdk2py | no |
 
 ## API overview
 

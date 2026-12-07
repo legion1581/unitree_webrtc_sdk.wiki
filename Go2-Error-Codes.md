@@ -17,7 +17,7 @@ if code:
 
 ## Generic RPC codes
 
-Same values as `unitree_sdk2py.rpc.internal` (constants in `unitree_webrtc_sdk.rpc.internal`).
+Constants in `unitree_webrtc_sdk.rpc.internal`.
 
 | Code | Constant | Raised by | Meaning |
 |---|---|---|---|

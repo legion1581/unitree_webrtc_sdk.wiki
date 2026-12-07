@@ -8,7 +8,6 @@ Switches the 4G modem connection on or off (robots with the 4G module).
 | Client | `unitree_webrtc_sdk.go2.fourg.fourg_client.FourGClient` |
 | Async twin | `AsyncFourGClient` |
 | Constants | `FOURG_SERVICE_NAME`, `FOURG_API_ID_*` in `fourg_client` |
-| In unitree_sdk2py | no |
 
 ## API overview
 

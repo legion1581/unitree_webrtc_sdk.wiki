@@ -8,7 +8,6 @@ Runs the app's "graphical programming" programs: Python programs bound to remote
 | Client | `unitree_webrtc_sdk.go2.programming_actuator.programming_actuator_client.ProgrammingActuatorClient` |
 | Async twin | `AsyncProgrammingActuatorClient` |
 | Constants | `unitree_webrtc_sdk.go2.programming_actuator.programming_actuator_api` |
-| In unitree_sdk2py | no |
 
 ## API overview
 

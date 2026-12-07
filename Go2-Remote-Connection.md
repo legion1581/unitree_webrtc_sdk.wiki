@@ -8,7 +8,6 @@ The robot's cloud / remote-access switch: whether the robot can be reached throu
 | Client | `unitree_webrtc_sdk.go2.remote_connection.remote_connection_client.RemoteConnectionClient` |
 | Async twin | `AsyncRemoteConnectionClient` |
 | Constants | `RM_CON_ON = 2`, `RM_CON_OFF = 1` in `remote_connection_client` |
-| In unitree_sdk2py | no |
 
 ## API overview
 

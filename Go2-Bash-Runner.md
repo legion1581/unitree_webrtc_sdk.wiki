@@ -9,7 +9,6 @@ Runs whitelisted maintenance scripts on the robot (`BashRunnerClient`), and read
 | Async twins | `AsyncBashRunnerClient`, `AsyncAssistantRecorderClient` |
 | Constants | `unitree_webrtc_sdk.go2.bashrunner.bashrunner_api` |
 | Self-test topic | `rt/selftest` |
-| In unitree_sdk2py | no (`BashRunnerClient` mirrors the C++ class) |
 
 ## BashRunnerClient
 

@@ -9,7 +9,6 @@ The robot speaker's audio library (upload, play, pause, delete), the megaphone, 
 | Async twin | `AsyncAudioHubClient` |
 | Constants | `unitree_webrtc_sdk.go2.audiohub.audiohub_api` |
 | State topic | `rt/audiohub/player/state` |
-| In unitree_sdk2py | no |
 
 Replies use code `0` for success and `1` for a rejected request, unless noted. The service does not answer api_id 1 or api_ids outside its ranges.
 

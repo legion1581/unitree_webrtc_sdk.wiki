@@ -30,7 +30,7 @@ The names `normal`, `ai` and `advanced` are not available: `SelectMode("normal")
 | `SetDefaultMode(name)` *(extension)* | 1006 | `{"name": str}` | code |
 | `GetDefaultMode()` *(extension)* | 1007 | – | `(code, {"name": str, "form": str})` |
 
-*Extension* = not in the official `unitree_sdk2py` client. `SelectMode` and `ReleaseMode` return a tuple, as in `unitree_sdk2py`.
+*Extension* = extra robot function. `SelectMode` and `ReleaseMode` return a tuple `(code, None)`.
 
 ## Methods
 
