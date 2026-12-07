@@ -36,7 +36,28 @@
 
 </details>
 
+<details><summary><b>R1</b></summary>
+
+- [Overview](R1)
+- [Loco](R1-Loco)
+- [Arm](R1-Arm)
+- [Audio](R1-Audio)
+- [Audio Hub](R1-Audio-Hub)
+- [GPT](R1-GPT)
+- [Motion Switcher](R1-Motion-Switcher)
+- [Video](R1-Video)
+- [Media](R1-Media)
+- [Robot State](R1-Robot-State)
+- [Config](R1-Config)
+- [Bash Runner](R1-Bash-Runner)
+- [Robot Type](R1-Robot-Type)
+- [Remote Connection](R1-Remote-Connection)
+- [Wireless Controller](R1-Wireless-Controller)
+- [Topics](R1-Topics)
+- [Error Codes](R1-Error-Codes)
+
+</details>
+
 - G1 (planned)
-- R1 (planned)
 - H2 (planned)
 - As2 (planned)

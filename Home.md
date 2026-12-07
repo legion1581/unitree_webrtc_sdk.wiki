@@ -8,8 +8,8 @@ You can therefore use the SDK API from any machine that can reach the robot: ove
 
 | | |
 |---|---|
-| Implemented robots | **Go2** |
-| Planned | G1, R1, H2, As2 |
+| Implemented robots | **Go2**, **R1** |
+| Planned | G1, H2, As2 |
 | Python | 3.10 or newer |
 | Transport | `unitree_webrtc_connect >= 2.3.0` |
 
@@ -52,8 +52,8 @@ The SDK targets the latest firmware of every robot.
 | Robot | Status | Docs |
 |---|---|---|
 | Go2 (Air / Pro / EDU) | supported | [Go2](Go2) |
+| R1 (Air / Pro / EDU) | supported | [R1](R1) |
 | G1 | planned | |
-| R1 | planned | |
 | H2 | planned | |
 | As2 | planned | |
 
